@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아침한장 · 치매 어르신 실종 대비 카드</title>
+<meta name="description" content="매일 아침 옷차림 사진 한 장. AI가 인상착의를 글로 정리해 두고, 실종 때 112 신고 문장과 전단을 1분 안에 만들어 줍니다. 사진은 휴대폰 밖으로 나가지 않습니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="sun">🌅</span><div><b>아침한장</b><small>치매 어르신 실종 대비 카드</small></div></div>
+  <span class="lock" title="사진과 정보는 이 휴대폰 안에만 저장됩니다">🔒 내 폰에만 저장</span>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="today" class="on">📸 오늘 옷차림</button>
+  <button role="tab" data-tab="profile">👴 어르신 정보</button>
+  <button role="tab" data-tab="missing" class="sos">🚨 실종됐어요</button>
+  <button role="tab" data-tab="help">❓ 도움말</button>
+</nav>
+
+<main>
+<!-- 오늘 옷차림 -->
+<section id="today" class="panel on">
+  <div class="card hero">
+    <h2>나가시기 전, 사진 한 장</h2>
+    <p>머리부터 신발까지 보이게 찍어 주세요. AI가 모자·상의·하의·신발의 <b>색과 종류</b>를 글로 정리해 둡니다.</p>
+    <label class="big-btn yellow">📷 사진 찍기 / 고르기
+      <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+    </label>
+    <div class="demo-row">예시로 해 보기:
+      <button class="chip" data-demo="demo/grandpa.jpg">할아버지 예시</button>
+      <button class="chip" data-demo="demo/grandma.jpg">할머니 예시</button>
+    </div>
+  </div>
+
+  <div id="work" class="card" hidden>
+    <div class="status" id="status">준비 중…</div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="viewer">
+      <canvas id="cv"></canvas>
+      <div class="legend" id="legend"></div>
+    </div>
+    <h3>AI가 정리한 인상착의 <small>(틀리면 눌러서 고치세요)</small></h3>
+    <div id="parts" class="parts"></div>
+    <label class="lbl">한 줄 요약
+      <textarea id="desc" rows="2"></textarea>
+    </label>
+    <button id="save" class="big-btn orange">✅ 오늘 옷차림으로 저장</button>
+  </div>
+
+  <div class="card">
+    <h3>최근 7일 기록</h3>
+    <div id="history" class="history"><p class="muted">아직 기록이 없어요.</p></div>
+  </div>
+</section>
+
+<!-- 어르신 정보 -->
+<section id="profile" class="panel">
+  <div class="card">
+    <h2>어르신 정보</h2>
+    <p class="muted">한 번만 적어 두면 실종 때 신고 문장과 전단에 자동으로 들어갑니다. 이 휴대폰 밖으로 보내지 않습니다.</p>
+    <form id="pf" class="grid">
+      <label>부르는 이름<input name="name" placeholder="예: 김○○ 어르신"></label>
+      <label>성별<select name="sex"><option value="">선택</option><option>남성</option><option>여성</option></select></label>
+      <label>나이(만)<input name="age" inputmode="numeric" placeholder="예: 78"></label>
+      <label>키(cm)<input name="height" inputmode="numeric" placeholder="예: 165"></label>
+      <label>체형<select name="body"><option value="">선택</option><option>마른 편</option><option>보통</option><option>통통한 편</option></select></label>
+      <label>머리<input name="hair" placeholder="예: 짧은 흰머리"></label>
+      <label class="wide">눈에 띄는 특징<input name="marks" placeholder="예: 지팡이 사용, 금테 안경, 오른쪽 보청기, 허리가 굽음"></label>
+      <label>휴대폰 번호(있으면)<input name="phone" inputmode="tel" placeholder="010-…"></label>
+      <label>보호자 연락처<input name="guardian" inputmode="tel" placeholder="010-…"></label>
+      <label class="wide">자주 가시는 곳 (한 줄에 한 곳)<textarea name="places" rows="3" placeholder="예: ○○시장 입구&#10;○○공원 정자&#10;○○내과"></textarea></label>
+      <label class="wide">예전 집·직장·고향 (가려고 하실 수 있는 곳)<textarea name="past" rows="2" placeholder="예: ○○동 옛날 집(30년 거주)"></textarea></label>
+      <label class="wide check"><input type="checkbox" name="safe182"> 경찰 '안전Dream' 사전등록(사진·지문·보호자 연락처)을 했어요</label>
+    </form>
+    <button id="pfsave" class="big-btn yellow">💾 저장</button>
+    <p class="muted small">사전등록은 <a href="https://www.safe182.go.kr" target="_blank" rel="noopener">안전Dream</a> 또는 가까운 경찰서·지구대에서 할 수 있습니다.</p>
+  </div>
+  <div class="card">
+    <h3>데이터 관리</h3>
+    <button id="export" class="chip">⬇️ 백업 파일로 저장</button>
+    <label class="chip">⬆️ 백업 불러오기<input id="import" type="file" accept="application/json" hidden></label>
+    <button id="wipe" class="chip danger">🗑️ 모두 지우기</button>
+  </div>
+</section>
+
+<!-- 실종 -->
+<section id="missing" class="panel">
+  <div class="card sos-card">
+    <h2>🚨 먼저 112에 신고하세요</h2>
+    <p>찾으러 나가기 전에 신고부터. <b>"치매 어르신 실종"</b>이라고 말하면 경찰이 바로 수색을 시작하고, 휴대폰이 있으면 위치 확인을 요청할 수 있습니다.</p>
+    <div class="grid">
+      <label>마지막으로 본 시간<input id="lastTime" type="datetime-local"></label>
+      <label>마지막으로 본 곳<input id="lastPlace" placeholder="예: ○○아파트 정문"></label>
+    </div>
+    <div class="elapsed" id="elapsed">경과 시간: -</div>
+    <a class="big-btn red" href="tel:112">📞 112 전화하기</a>
+  </div>
+
+  <div class="card">
+    <h3>① 112에 이렇게 말하세요 <button class="chip" data-copy="script">복사</button></h3>
+    <pre id="script" class="script"></pre>
+  </div>
+
+  <div class="card">
+    <h3>② 실종 전단 <small>(오늘 사진 + 인상착의)</small></h3>
+    <canvas id="flyer" class="flyer"></canvas>
+    <div class="row">
+      <button id="dlFlyer" class="big-btn orange">🖼️ 전단 이미지 저장</button>
+      <button id="share" class="big-btn yellow">📤 가족에게 보내기</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>③ 가족이 나눠서 확인할 곳</h3>
+    <p class="muted small">경찰 수색과 따로, 가족이 아는 곳을 나눠 확인하세요. 확인한 곳은 체크해 두면 겹치지 않습니다.</p>
+    <ul id="checklist" class="checklist"></ul>
+  </div>
+</section>
+
+<!-- 도움말 -->
+<section id="help" class="panel">
+  <div class="card">
+    <h2>아침한장은 이렇게 작동해요</h2>
+    <ol class="steps">
+      <li><b>매일 아침 사진 한 장</b> — 나가시기 전 옷차림을 찍습니다.</li>
+      <li><b>AI가 인상착의를 글로 정리</b> — 사진에서 모자·상의·하의·신발·가방 부분을 찾아 나누고(옷 부위 분할 AI), 부위마다 대표 색과 옷 종류(이미지-글 연결 AI)를 골라 "베이지색 야구모자, 남색 패딩 점퍼…"처럼 적습니다.</li>
+      <li><b>실종 때 1분 안에</b> — 112 신고 문장, 전단 이미지, 가족 확인 목록이 바로 만들어집니다.</li>
+    </ol>
+    <h3>왜 필요한가요?</h3>
+    <p>치매 어르신 실종 신고는 2025년 한 달 평균 1,382건이었습니다(경찰청 통계, 2026.8. 보도). 막상 실종되면 가족은 "오늘 뭘 입고 나가셨지?"부터 막힙니다. 인상착의를 정확히 말할수록 CCTV 확인과 목격자 찾기가 쉬워집니다.</p>
+    <h3>개인정보</h3>
+    <p>AI 모델은 처음 한 번 내려받아 <b>이 휴대폰 브라우저 안에서</b> 돌아갑니다. 사진과 정보는 서버로 보내지 않고 이 기기에만 저장됩니다. 전단을 보낼 때만 직접 고른 곳으로 공유됩니다.</p>
+    <h3>함께 하면 좋은 것</h3>
+    <ul>
+      <li>경찰 <a href="https://www.safe182.go.kr" target="_blank" rel="noopener">안전Dream</a> 사전등록(사진·지문·보호자 연락처)</li>
+      <li>배회감지기 등 위치 확인 기기(장기요양 복지용구 대여 품목인지 건강보험공단에 확인)</li>
+      <li>옷이나 신발에 연락처 붙여 두기</li>
+    </ul>
+    <p class="muted small">AI 결과는 틀릴 수 있습니다. 저장 전에 꼭 확인하고 고쳐 주세요. 이 서비스는 112 신고를 대신하지 않습니다.</p>
+  </div>
+</section>
+</main>
+<footer>아침한장 · 2026 일상의 편리를 위한 AI서비스 공모전 출품작 · 사진은 서버로 전송되지 않습니다</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
