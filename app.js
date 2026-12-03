@@ -86,7 +86,7 @@ function supported() {
   try { return typeof OffscreenCanvas !== "undefined" && !!new OffscreenCanvas(1, 1).getContext("2d"); } catch { return false; }
 } // { photo(dataURL), parts:[{part,ko,colorName,hex,type,alts,typeP}], desc }
 
-async function fileToCanvas(src, max = 900) {
+async function fileToCanvas(src, max = 1200) {
   const img = new Image();
   img.decoding = "async";
   img.src = src;
